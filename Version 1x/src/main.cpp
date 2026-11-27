@@ -2,12 +2,14 @@
 #include <ButtonManager.h>
 #include <AdaFruit.h>
 #include <Scheduler.h>
+#include <VoltageReader.h>
 
 #include "ActionEnum.h"
 
 ButtonManager button;
 AdaFruit adaFruit;
 Scheduler scheduler;
+VoltageReader voltageReader;
 ACTION action = NOTHING;
 bool isButtonBeingHeld = false;
 unsigned long initWaitTime = 0;
@@ -22,10 +24,12 @@ void loop() {
     action = button.determineAction();
     delay(1);
 
-    
+    //read voltage
+    int voltage = voltageReader.readVoltage();
+
     switch (action)
     {
-        case NOTHING:
+    case NOTHING:
         adaFruit.fillStrip();
         break;
     case NEXT:
@@ -53,7 +57,9 @@ void loop() {
         break;
     case SHUTDOWN:
         adaFruit.shutDown();
-        while(!button.isPressed());
+        while(!button.isPressed()) {
+            int voltage = voltageReader.readVoltage();
+        }
         break;    
     default:
         break;
