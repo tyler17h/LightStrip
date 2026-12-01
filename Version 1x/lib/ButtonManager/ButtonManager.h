@@ -21,7 +21,7 @@ private:
     int pin = 2;
     unsigned long initPressedTime = 0;
     bool isInitSet = false;
-    ACTION action = NOTHING;
+    ACTION buttonAction = NOTHING;
 };
 
 #endif // BUTTONMANAGER_H

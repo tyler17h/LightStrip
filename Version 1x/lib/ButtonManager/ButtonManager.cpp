@@ -6,7 +6,6 @@ date: 3/20/2026
 ------------------------------------------ */
 
 #include "ButtonManager.h"
-#include <Adafruit_NeoPixel.h>
 
 ButtonManager::ButtonManager() {
     // Constructor
@@ -29,8 +28,8 @@ bool ButtonManager::isPressed() {
 
 ACTION ButtonManager::determineAction() {
     if (!isPressed()) {
-        action = NOTHING;
-        return action;
+        buttonAction = NOTHING;
+        return buttonAction;
     }
 
     if (!isInitSet) {
@@ -40,23 +39,23 @@ ACTION ButtonManager::determineAction() {
 
     unsigned long timePressed = millis() - initPressedTime;
     if (timePressed < 50) {
-        action = NOTHING;
+        buttonAction = NOTHING;
     }
     else if (timePressed >= 50 && timePressed < 500) {
-        action = NEXT;
+        buttonAction = NEXT;
     }
     else if (timePressed >= 500 && timePressed < 2000) {
-        action = UNIQUE_MODIFIER;
+        buttonAction = UNIQUE_MODIFIER;
     }
     else if (timePressed >= 2000 && timePressed < 3000) {
-        action = BREATH_MODIFIER;
+        buttonAction = BREATH_MODIFIER;
     }
     else if (timePressed >= 3000 && timePressed < 4500) {
-        action = STROBE_MODIFIER;
+        buttonAction = STROBE_MODIFIER;
     }
     else {
-        action = SHUTDOWN;
+        buttonAction = SHUTDOWN;
     }
     
-    return action;
+    return buttonAction;
 }
